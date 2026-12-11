@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "macros.html" import table %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="tiles">
+  {% for title, coll, n in counts %}
+  <a class="tile" href="{{ url_for('list_view', coll=coll) }}"><b>{{ n }}</b>{{ title }}</a>
+  {% endfor %}
+</div>
+{% for s in sections %}
+  <h3>{{ s.title }}</h3>
+  {{ table(s.headers, s.rows, s.coll, actions=false) }}
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Quality HealthCare{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>Quality HealthCare</h1>
+  <nav>
+    <a href="{{ url_for('index') }}">Dashboard</a>
+    <a href="{{ url_for('list_view', coll='patients') }}">Patients</a>
+    <a href="{{ url_for('list_view', coll='staff') }}">Staff</a>
+    <a href="{{ url_for('list_view', coll='appointments') }}">Appointments</a>
+    <a href="{{ url_for('list_view', coll='medical_records') }}">Medical Records</a>
+    <a href="{{ url_for('list_view', coll='lab_tests') }}">Lab Tests</a>
+    <a href="{{ url_for('list_view', coll='admissions') }}">Admissions</a>
+    <a href="{{ url_for('list_view', coll='user_accounts') }}">User Accounts</a>
+  </nav>
+</header>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

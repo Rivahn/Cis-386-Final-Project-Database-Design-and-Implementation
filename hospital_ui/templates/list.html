@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "macros.html" import table %}
+{% block title %}{{ cfg.title }}{% endblock %}
+{% block content %}
+<div class="bar">
+  <h2 style="margin:0">{{ cfg.title }}</h2>
+  <div style="display:flex; gap:10px; align-items:center;">
+    <form method="get">
+      <input name="q" value="{{ q }}" placeholder="Search...">
+      <button>Search</button>
+      {% if q %}<a class="btn light" href="{{ url_for('list_view', coll=coll) }}">Clear</a>{% endif %}
+    </form>
+    <a class="btn" href="{{ url_for('create', coll=coll) }}">+ Add {{ cfg.single|lower }}</a>
+  </div>
+</div>
+{{ table(headers, rows, coll) }}
+{% endblock %}

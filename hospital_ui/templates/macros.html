@@ -1,0 +1,24 @@
+{% macro table(headers, rows, coll, actions=true) %}
+{% if rows %}
+<table>
+  <tr>{% for h in headers %}<th>{{ h }}</th>{% endfor %}{% if actions %}<th></th>{% endif %}</tr>
+  {% for r in rows %}
+  <tr>
+    {% for c in r.cells %}<td>{% if loop.first and coll == 'patients' %}<a href="{{ url_for('patient_detail', doc_id=r.id) }}">{{ c }}</a>{% else %}{{ c }}{% endif %}</td>{% endfor %}
+    {% if actions %}
+    <td class="actions">
+      {% if coll == 'patients' %}<a class="small" href="{{ url_for('patient_detail', doc_id=r.id) }}">View</a>{% endif %}
+      <a class="small" href="{{ url_for('edit', coll=coll, doc_id=r.id) }}">Edit</a>
+      <form class="inline" method="post" action="{{ url_for('delete', coll=coll, doc_id=r.id) }}"
+            onsubmit="return confirm('Delete this record?');">
+        <button class="danger">Delete</button>
+      </form>
+    </td>
+    {% endif %}
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="empty">Nothing to show.</p>
+{% endif %}
+{% endmacro %}

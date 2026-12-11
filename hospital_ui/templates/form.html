@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ cfg.single }}{% endblock %}
+{% block content %}
+<h2>{{ 'Edit' if doc_id else 'Add' }} {{ cfg.single|lower }}</h2>
+{% for e in errors %}<div class="flash error">{{ e }}</div>{% endfor %}
+<form method="post" class="card" style="max-width:640px">
+  {% for f in fields %}
+  <div class="field">
+    <label for="{{ f.name }}">{{ f.label }}{% if f.required and not (f.type == 'password' and doc_id) %} <span class="req">*</span>{% endif %}</label>
+    {% if f.type in ('select', 'ref') %}
+      <select id="{{ f.name }}" name="{{ f.name }}">
+        {% if f.type == 'ref' or not f.required %}<option value="">{{ '-- choose --' if f.required else '-- none --' }}</option>{% endif %}
+        {% for val, text in f.choices %}<option value="{{ val }}" {{ 'selected' if f.value == val }}>{{ text }}</option>{% endfor %}
+      </select>
+    {% elif f.type == 'textarea' %}
+      <textarea id="{{ f.name }}" name="{{ f.name }}" rows="3">{{ f.value }}</textarea>
+    {% elif f.type == 'date' %}
+      <input id="{{ f.name }}" type="date" name="{{ f.name }}" value="{{ f.value }}">
+    {% elif f.type == 'datetime' %}
+      <input id="{{ f.name }}" type="datetime-local" name="{{ f.name }}" value="{{ f.value }}">
+    {% elif f.type == 'password' %}
+      <input id="{{ f.name }}" type="password" name="{{ f.name }}" autocomplete="new-password"
+             placeholder="{{ 'Leave blank to keep the current password' if doc_id }}">
+    {% else %}
+      <input id="{{ f.name }}" name="{{ f.name }}" value="{{ f.value }}">
+    {% endif %}
+  </div>
+  {% endfor %}
+  <button>Save</button>
+  <a class="btn light" href="{{ url_for('list_view', coll=coll) }}">Cancel</a>
+</form>
+{% endblock %}

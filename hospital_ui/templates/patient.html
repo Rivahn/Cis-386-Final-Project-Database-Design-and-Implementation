@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "macros.html" import table %}
+{% block title %}{{ name }}{% endblock %}
+{% block content %}
+<div class="bar">
+  <h2 style="margin:0">{{ name }}</h2>
+  <a class="btn light" href="{{ url_for('edit', coll='patients', doc_id=patient._id) }}">Edit patient</a>
+</div>
+<div class="card"><dl>
+  {% for label, value in info %}<dt>{{ label }}</dt><dd>{{ value or '-' }}</dd>{% endfor %}
+</dl></div>
+{% for s in sections %}
+  <h3>{{ s.title }}</h3>
+  {{ table(s.headers, s.rows, s.coll, actions=false) }}
+{% endfor %}
+{% endblock %}
